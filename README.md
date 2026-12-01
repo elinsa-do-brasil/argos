@@ -15,7 +15,7 @@ Formulário React para a ronda de Facilities da Elinsa. Usa Next.js 16, componen
 
 ## Uso
 
-O formulário em `/` grava a ronda no Turso ao finalizá-la; a ronda existe somente no banco de dados, sem exportação de arquivos nem compartilhamento. Traz o checklist padrão por ambiente, ocorrências opcionais (prioridade e descrição) por ambiente, observações gerais e ambientes e tarefas adicionais. Uma barra no topo da tela mostra o preenchimento. Enquanto a ronda não é finalizada, o preenchimento fica guardado no navegador (`localStorage`) e volta se a página for fechada ou recarregada; ele é apagado ao finalizar ou ao iniciar uma nova ronda.
+O formulário em `/` grava a ronda no Turso ao finalizá-la; a ronda existe somente no banco de dados, sem exportação de arquivos nem compartilhamento. Traz o checklist padrão por ambiente, ocorrências opcionais (prioridade e descrição) por ambiente, observações gerais e ambientes e tarefas adicionais. Uma barra no topo da tela mostra o preenchimento. Enquanto a ronda não é finalizada, o preenchimento fica guardado no navegador (`localStorage`) e volta se a página for fechada ou recarregada; ele é apagado ao finalizar ou ao iniciar uma nova ronda. O formulário de limpeza também pode ser aberto diretamente em `/limpeza`.
 
 Cada ocorrência aceita até cinco fotos JPG, PNG ou WebP de até 10 MB na seleção. O navegador converte e reduz as imagens para JPEG de até 180 KB antes de salvar. Ao finalizar a ronda, o servidor envia as fotos ao R2 e grava somente as chaves em `Ambiente.fotosJson`; fotos antigas que já estejam salvas como `dataUrl` continuam legíveis. A visualização e o download das fotos do R2 passam por `/api/fotos/...`, mantendo o bucket privado. Se o R2 falhar, a ronda não é salva e o rascunho permanece no navegador. Remover uma foto da ronda também a remove do R2 após a gravação no banco.
 
@@ -33,9 +33,11 @@ O tema claro, escuro ou do sistema é escolhido pelo botão de tema no cabeçalh
 
 O dashboard em `/dashboard` mostra todas as rondas do Turso, indicadores, ocorrências por prioridade e ambiente, filtros e histórico. Aceita um ou vários TXT do formulário antigo, ignora duplicatas pelo conteúdo ou ID da ronda e guarda o TXT original junto ao registro. O botão **Remover importações TXT** apaga somente os registros importados; rondas preenchidas no formulário permanecem no banco. A importação aceita até 50 TXT de 1 MB por operação. O backup das rondas é responsabilidade do banco de dados (Turso); a aplicação não exporta nem restaura arquivos.
 
+O dashboard de limpeza em `/dashboard/limpeza` acompanha registros por unidade, período e turno, com indicadores de ambientes, ocorrências e profissionais, além de gráficos e histórico recente. O painel usa os registros gravados pelo formulário de limpeza.
+
 ## Login com a Conta da Elinsa
 
-O Dashboard em `/dashboard` e todas as APIs em `/api/dashboard/*` exigem login pela Conta da Elinsa, usando o kit `@elinsa/auth-kit` (Better Auth e Sextans, sem banco de sessões). A página valida a sessão no servidor antes de consultar as rondas. As APIs também validam a sessão e devolvem HTTP 401 em JSON quando ela não é válida. O formulário, o histórico e suas APIs continuam públicos.
+Os dashboards em `/dashboard` e `/dashboard/limpeza` e todas as APIs em `/api/dashboard/*` exigem login pela Conta da Elinsa, usando o kit `@elinsa/auth-kit` (Better Auth e Sextans, sem banco de sessões). As páginas validam a sessão no servidor antes de consultar os dados. As APIs também validam a sessão e devolvem HTTP 401 em JSON quando ela não é válida. O formulário, o histórico e suas APIs continuam públicos.
 
 Configure no `.env.local` as variáveis `SEXTANS_URL`, `SEXTANS_CLIENT_ID`, `SEXTANS_CLIENT_SECRET`, `BETTER_AUTH_SECRET` e `BETTER_AUTH_URL`, conforme `.env.example`. Gere um `BETTER_AUTH_SECRET` exclusivo por ambiente. Todos esses valores ficam somente no servidor; nunca use `NEXT_PUBLIC_`. Reinicie o servidor depois de alterar as variáveis.
 

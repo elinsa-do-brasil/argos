@@ -11,6 +11,7 @@ import {
   MapPin,
   Printer,
   RotateCcw,
+  Sparkles,
   Trash2,
   TriangleAlert,
   X,
@@ -342,6 +343,12 @@ export function DashboardFacilities({
         <div className="flex flex-wrap gap-2 print:hidden">
           <Link href="/" className={cn(buttonVariants({ variant: "default" }))}>
             <ArrowLeft data-icon="inline-start" /> Formulário de ronda
+          </Link>
+          <Link
+            href="/dashboard/limpeza"
+            className={cn(buttonVariants({ variant: "outline" }))}
+          >
+            <Sparkles data-icon="inline-start" /> Dashboard de limpeza
           </Link>
           <Link
             href="/historico"

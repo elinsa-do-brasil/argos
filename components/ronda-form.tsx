@@ -10,6 +10,7 @@ import {
   Lock,
   PencilLine,
   Plus,
+  Sparkles,
   TriangleAlert,
   X,
 } from "lucide-react";
@@ -922,8 +923,12 @@ function AmbienteFields({
   );
 }
 
-export function RondaForm() {
-  const [modo, setModo] = useState<"ronda" | "limpeza">("ronda");
+export function RondaForm({
+  modoInicial = "ronda",
+}: {
+  modoInicial?: "ronda" | "limpeza";
+}) {
+  const [modo, setModo] = useState<"ronda" | "limpeza">(modoInicial);
   const [photosBusy, setPhotosBusy] = useState(0);
   const onPhotosBusyChange = useCallback(
     (delta: number) => setPhotosBusy((n) => Math.max(0, n + delta)),
@@ -1319,6 +1324,12 @@ export function RondaForm() {
               className={cn(buttonVariants({ variant: "outline" }))}
             >
               <ChartNoAxesColumn data-icon="inline-start" /> Dashboard
+            </Link>
+            <Link
+              href="/dashboard/limpeza"
+              className={cn(buttonVariants({ variant: "outline" }))}
+            >
+              <Sparkles data-icon="inline-start" /> Dashboard de limpeza
             </Link>
             <Button
               type="button"
