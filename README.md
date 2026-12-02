@@ -37,7 +37,7 @@ O dashboard de limpeza em `/dashboard/limpeza` acompanha registros por unidade, 
 
 ## Login com a Conta da Elinsa
 
-Em desenvolvimento (`pnpm dev`), `/dashboard` e `/dashboard/limpeza` podem ser visualizados sem login. Em produção, ambos exigem login pela Conta da Elinsa, usando Better Auth e Sextans, sem banco de sessões. As APIs em `/api/dashboard/*` continuam exigindo sessão em todos os ambientes e devolvem HTTP 401 em JSON quando ela não é válida. O formulário, o histórico e suas APIs continuam públicos.
+O dashboard em `/dashboard` e `/dashboard/limpeza` pode ser acessado sem login em todos os ambientes. As APIs em `/api/dashboard/*` continuam exigindo sessão e devolvem HTTP 401 em JSON quando ela não é válida. O formulário, o histórico e suas APIs continuam públicos.
 
 Configure no `.env.local` as variáveis `SEXTANS_URL`, `SEXTANS_CLIENT_ID`, `SEXTANS_CLIENT_SECRET`, `BETTER_AUTH_SECRET` e `BETTER_AUTH_URL`, conforme `.env.example`. Gere um `BETTER_AUTH_SECRET` exclusivo por ambiente. Todos esses valores ficam somente no servidor; nunca use `NEXT_PUBLIC_`. Reinicie o servidor depois de alterar as variáveis.
 
