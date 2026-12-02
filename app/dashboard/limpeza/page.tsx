@@ -5,7 +5,7 @@ import {
   carregarDashboardLimpeza,
   dashboardLimpezaFiltrosSchema,
 } from "@/lib/dashboard-limpeza";
-import { requireSession } from "@/lib/sextans/session";
+import { getDashboardUser } from "@/lib/sextans/dashboard-session";
 
 export const metadata: Metadata = {
   title: "Dashboard de limpeza | Argos",
@@ -21,7 +21,7 @@ export default async function DashboardLimpezaPage({
 }: {
   searchParams: Promise<SearchParams>;
 }) {
-  const { user } = await requireSession("/dashboard/limpeza");
+  const user = await getDashboardUser("/dashboard/limpeza");
   const parametros = await searchParams;
   const resultadoFiltros = dashboardLimpezaFiltrosSchema.safeParse({
     base: parametros.base,
@@ -44,7 +44,7 @@ export default async function DashboardLimpezaPage({
           : (resultadoFiltros.error.issues[0]?.message ??
             "Os filtros informados são inválidos.")
       }
-      userMenu={<MenuUsuario user={user} />}
+      userMenu={user ? <MenuUsuario user={user} /> : null}
     />
   );
 }
